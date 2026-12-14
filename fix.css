@@ -1,0 +1,61 @@
+/**
+ * sato 테마 공용 수리 파일 (fix.css)
+ *
+ * 모든 테마가 ClearVision 바로 다음 줄에서 이 파일을 불러옵니다.
+ * 디스코드나 ClearVision 업데이트로 공통 부분이 깨지면 이 파일만 고치면
+ * 이 파일을 불러오는 모든 테마가 디스코드 재시작 때 같이 고쳐집니다.
+ *
+ * 여기에는 "모든 테마에 공통인 것"만 넣습니다.
+ * 테마별 글자·색·이미지는 각 테마 파일에 그대로 둡니다.
+ *
+ * 1번 블록은 ClearVision v7(Apache License 2.0,
+ * https://github.com/ClearVision/ClearVision-v7)의 워터마크 코드를
+ * 2026-11 배포본 그대로 옮긴 것입니다. ClearVision이 2026-12-13에 이 코드를 꺼서 복원했습니다.
+ *
+ * 수정 기록
+ * 2026-12-14  처음 만듦: 좌상단 문구 위치·크기·빛 복원, 설정 화면 문구 복원, ← → 버튼 숨김
+ */
+
+/* ==========================================
+   1. 좌상단 타이틀바 문구 (ClearVision 2026-11 원본과 동일)
+   글자 내용과 색은 각 테마 파일이 정합니다.
+   ========================================== */
+:is(.theme-dark, .theme-light):not(.platform-osx) .leading_3zSH5d::before {
+  content: "ClearVision";
+  position: static;
+  margin-left: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-default);
+  order: 2;
+  filter: drop-shadow(0 0 5px var(--hsl-main-color));
+}
+
+:is(.theme-dark, .theme-light):not(.platform-osx) .leading_3zSH5d::after {
+  content: "7.0.1";
+  position: static;
+  margin-top: -5px;
+  margin-left: 5px;
+  font-family: var(--code-font);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  order: 3;
+}
+
+/* 설정 화면 왼쪽 아래 문구 */
+.info_C_Rpm7::after {
+  content: "ClearVision 7.0.1";
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.3333333333;
+  font-weight: 400;
+  font-family: var(--font-primary);
+}
+
+/* ==========================================
+   2. 타이틀바의 ← → (뒤로/앞으로) 버튼 숨김
+   ========================================== */
+.leading_3zSH5d > *:not(:has([class*="wordmark"], [class*="trafficLights"])) {
+  display: none !important;
+}
